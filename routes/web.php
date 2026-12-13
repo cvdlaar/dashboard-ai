@@ -8,6 +8,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\CwvController;
 use App\Http\Controllers\GeoController;
 use App\Http\Controllers\AdsController;
+use App\Http\Controllers\ActionItemController;
 use App\Http\Controllers\Admin\SiteController as AdminSiteController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\IntegrationController as AdminIntegrationController;
@@ -49,6 +50,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/geo/export', [GeoController::class, 'export'])->name('geo.export');
     Route::get('/geo/llms-txt', [GeoController::class, 'llmsTxt'])->name('geo.llms-txt');
     Route::get('/ads', [AdsController::class, 'index'])->name('ads.index');
+
+    // Taakbeheer: actiepunten uit inzichten, met checks na 30 en 90 dagen
+    Route::resource('actions', ActionItemController::class);
+    Route::post('/actions/{action}/implement', [ActionItemController::class, 'implement'])->name('actions.implement');
+    Route::post('/action-checks/{check}/measure', [ActionItemController::class, 'measure'])->name('actions.checks.measure');
+    Route::post('/action-checks/{check}/review', [ActionItemController::class, 'review'])->name('actions.checks.review');
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::resource('sites', AdminSiteController::class);

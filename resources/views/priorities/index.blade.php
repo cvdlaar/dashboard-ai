@@ -50,7 +50,7 @@
                         <th class="text-center px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider w-16">CWV</th>
                         <th class="text-center px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider w-16">GEO</th>
                         <th class="text-center px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider w-16">Marge</th>
-                        <th class="px-4 py-3 w-10"></th>
+                        <th class="px-4 py-3 w-32"></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -144,7 +144,8 @@
                         </td>
 
                         <td class="px-4 py-3 text-right">
-                            <a href="{{ route('pages.show', $page) }}" class="text-xs text-brand-blue hover:underline">Details →</a>
+                            <a href="{{ route('actions.create', ['page' => $page->id, 'source' => 'priorities']) }}" class="text-xs text-gray-500 hover:text-brand-blue hover:underline mr-3 whitespace-nowrap">+ Actie</a>
+                            <a href="{{ route('pages.show', $page) }}" class="text-xs text-brand-blue hover:underline whitespace-nowrap">Details →</a>
                         </td>
                     </tr>
                     @endforeach

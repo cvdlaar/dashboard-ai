@@ -32,6 +32,35 @@
         </div>
     </div>
 
+    {{-- Actiepunten voor deze pagina --}}
+    <div class="card">
+        <div class="flex items-center justify-between {{ $actionItems->isNotEmpty() ? 'mb-3' : '' }}">
+            <div>
+                <h3 class="font-semibold text-gray-900 text-sm">Actiepunten</h3>
+                @if($actionItems->isEmpty())
+                    <p class="text-xs text-gray-400">Nog geen actiepunten voor deze pagina.</p>
+                @endif
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('actions.create', ['page' => $page->id, 'type' => 'optimization']) }}" class="btn-primary text-xs py-1.5">+ Optimalisatie</a>
+                <a href="{{ route('actions.create', ['page' => $page->id, 'type' => 'new_assortment']) }}" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">+ Nieuw assortiment</a>
+            </div>
+        </div>
+        @if($actionItems->isNotEmpty())
+        <div class="divide-y divide-gray-100">
+            @foreach($actionItems as $item)
+            <div class="py-2 flex items-center justify-between gap-4">
+                <div class="min-w-0 flex items-center gap-2">
+                    @include('actions.partials.badges', ['item' => $item])
+                    <a href="{{ route('actions.show', $item) }}" class="text-sm text-gray-900 hover:text-brand-blue truncate">{{ $item->title }}</a>
+                </div>
+                @include('actions.partials.check-pills', ['item' => $item])
+            </div>
+            @endforeach
+        </div>
+        @endif
+    </div>
+
     {{-- Drie scores boven elkaar --}}
     <div class="grid grid-cols-3 gap-4">
         @php
