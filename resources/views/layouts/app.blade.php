@@ -45,6 +45,22 @@
                     Prioriteiten
                 </a>
 
+                @php
+                    $dueActionChecks = \App\Models\ActionItemCheck::due()
+                        ->whereHas('actionItem', fn ($q) => $q->visibleTo(auth()->user()))
+                        ->count();
+                @endphp
+                <a href="{{ route('actions.index') }}"
+                   class="flex items-center px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('actions.*') ? 'bg-white/10 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }} transition-colors">
+                    <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                    Taakbeheer
+                    @if($dueActionChecks > 0)
+                        <span class="ml-auto inline-flex items-center justify-center min-w-[1.25rem] px-1.5 text-xs font-semibold rounded-full bg-brand-orange text-white" title="Checks na 30/90 dagen te doen">{{ $dueActionChecks }}</span>
+                    @endif
+                </a>
+
                 <div class="pt-2 pb-1 px-3">
                     <p class="text-xs font-semibold text-blue-300 uppercase tracking-wider">Organisch</p>
                 </div>

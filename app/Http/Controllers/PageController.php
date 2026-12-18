@@ -37,6 +37,12 @@ class PageController extends Controller
             'latestGeoMetric', 'channableData', 'categoryOwner',
         ]);
 
-        return view('pages.show', compact('page'));
+        $actionItems = \App\Models\ActionItem::visibleTo(auth()->user())
+            ->where('page_id', $page->id)
+            ->with('checks')
+            ->latest()
+            ->get();
+
+        return view('pages.show', compact('page', 'actionItems'));
     }
 }
